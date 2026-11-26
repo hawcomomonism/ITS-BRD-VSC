@@ -56,7 +56,7 @@ main            PROC
 ; Zugriff auf Felder (Speicherzellen)
                 ldr   r0,=MeinHalbwortFeld          ; Anw-08: Loads memory address of MeinHalbwortFeld into register 0.
                 ldrh  r1,[r0]                       ; Anw-09: Loads the halfword/value stored at the memory address of MeinHalbwortFeld into register 1.
-                ldrh  r2,[r0,#2]                    ; Anw-10: Loads the halfword/value stored at the memory address of MeinHalbwortFeld offset by two bytes into register 1.
+                ldrh  r2,[r0,#2]                    ; Anw-10: Loads the halfword/value stored at the memory address of MeinHalbwortFeld offset by two bytes into register 2.
                 mov   r3,#10                        ; Anw-11: Loads constant 10 into register 3.
                 ldrh  r4,[r0,r3]                    ; Anw-12: Loads the halfword/value stored at the memory address of MeinHalbwortFeld offset by ten bytes (value in register 3) into register 4.
 
@@ -65,20 +65,20 @@ main            PROC
                 strh  r6,[r0,#2]!                   ; Anw-15: R6 = Store -52 in 16 bit field.
 
 ; Addition und Subtraktion von unsigned / signed Integer-Werten
-                ldr  r0,=MeinWortFeld               ; Anw-16
-                ldr  r1,[r0]                        ; Anw-17
-                ldr  r2,[r0,#4]                     ; Anw-18
-                adds r3,r1,r2                       ; Anw-19
+                ldr  r0,=MeinWortFeld               ; Anw-16: Loads memory address of MeinWortFeld into register 0.
+                ldr  r1,[r0]                        ; Anw-17: Loads the word/value stored at the memory address of MeinWortFeld into register 1.
+                ldr  r2,[r0,#4]                     ; Anw-18: Loads the word/value stored at the memory address of MeinWortFeld offset by four bytes into register 2.
+                adds r3,r1,r2                       ; Anw-19: Adds values in r1 and r2 and writes them to r3.
 
-                ldr  r4,[r0,#8]                     ; Anw-20
-                ldr  r5,[r0,#12]                    ; Anw-21
-                subs r6,r4,r5                       ; Anw-22
+                ldr  r4,[r0,#8]                     ; Anw-20: Offset by eight bytes so two words.
+                ldr  r5,[r0,#12]                    ; Anw-21: Offset by three words.
+                subs r6,r4,r5                       ; Anw-22: Write result of r4 - r5 to r6 and set CPSR flags.
 
-                ldr  r7,[r0,#16]                    ; Anw-23
-                ldr  r8,[r0,#20]                    ; Anw-24
-                subs r9,r7,r8                       ; Anw-25
+                ldr  r7,[r0,#16]                    ; Anw-23: Offset by four words.
+                ldr  r8,[r0,#20]                    ; Anw-24: Offset by five words.
+                subs r9,r7,r8                       ; Anw-25: Write result of r7 - r8 to r9 and set CPSR flags.
 
-                ; ldr  r0,=MeinTextFeld             ; Anw-27
-forever         b   forever                         ; Anw-26
+                ; ldr  r0,=MeinTextFeld             ; Anw-27: I added this to get the address of MeinTextFeld. (Could've calculated it too, but this was convenient)
+forever         b   forever                         ; Anw-26: always loop
                 ENDP
                 END
