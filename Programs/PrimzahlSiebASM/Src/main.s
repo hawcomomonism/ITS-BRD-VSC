@@ -11,6 +11,7 @@
 ;	EXTERN TP_Init
 
 LIMIT equ 1000
+PRIME_LEN equ 400
 
 ;********************************************
 ; Data section, aligned on 4-byte boundery
@@ -18,10 +19,8 @@ LIMIT equ 1000
 
 	AREA MyData, DATA, align = 2
 
-;sieb DCB LIMIT, 0, 1
-;sieb FILL LIMIT, 0x00FF, 2 ; Skip div by 2. 4,[3],(2),[1] 8,[7],6,[5] 12,[11],10,[(9)] 16,[(15)],14,[13] 20,[19],18,[17]
-;sieb FILL LIMIT, 0x0000, 2 ; Skip div by 2. 4,[3],(2),[1] 8,[7],6,[5] 12,[11],10,[(9)] 16,[(15)],14,[13] 20,[19],18,[17]
-sieb FILL LIMIT, 0xFF00, 2 ; Skip div by 2. 4,[3],(2),[1] 8,[7],6,[5] 12,[11],10,[(9)] 16,[(15)],14,[13] 20,[19],18,[17]
+sieb   FILL  LIMIT, 0xFF00, 2 ; Skip div by 2. 4,[3],(2),[1] 8,[7],6,[5] 12,[11],10,[(9)] 16,[(15)],14,[13] 20,[19],18,[17]
+primes SPACE PRIME_LEN        ; Reserve space for primes
 
 ;********************************************
 ; Code section, aligned on 8-byte boundery
@@ -36,48 +35,44 @@ sieb FILL LIMIT, 0xFF00, 2 ; Skip div by 2. 4,[3],(2),[1] 8,[7],6,[5] 12,[11],10
 	EXPORT sieb
 main	PROC
     BL initITSboard
+; Sieb
 	LDR R0,=sieb
 	MOV R1, #0x00		; store false.
-	;STRB R1,[R0] 		; set index 0 to false.
 	STRB R1,[R0,#1] 	; set index 1 to false.
 	MOV R2, #0xFF		; store true.
-	STRB R2,[R0,#2] 		; set index 2 to true.
+	STRB R2,[R0,#2] 	; set index 2 to true.
 	MOV R3,#3 			; p = 3.
 outer_start
 	MUL R4,R3,R3		; v = 9.
 	CMP R4, #LIMIT
-	;BLE if_00
-	BGT outer_end 		; exit when done.
-;if_00
+	BGT outer_end 	; exit when done.
 	LDRB R5, [R0, R3]	; Check if value is a prime number.
 	CMP R2, R5 			; Check if sive at index p is a prime. (if (sieb[p] == 1) { ... }).
-	BNE end_if_00		; skip if it is a prime.
-	;BEQ if_01
+	BNE end_if_00	; skip if it is a prime.
 inner_start					; Inner loop label.
 	CMP R4, #LIMIT		; Check if we need to exit.
-	BGT end_if_00		; skip if we need to exit.
-	STRB R1,[R0,R4] 		; Tag multiple of p (sieb[vielfaches] = 0;).
+	BGT end_if_00	; skip if we need to exit.
+	STRB R1,[R0,R4] 	; Tag multiple of p (sieb[vielfaches] = 0;).
 	ADD R4,R4,R3   		; Add multiples of p (vielfaches += p;).
-	B inner_start		; start to loop inner.
+	B inner_start	; start to loop inner.
 end_if_00					; skip label.
 	ADD R3,#1			; Increment (p++;).
-	B outer_start		; start to loop outer.
+	B outer_start	; start to loop outer.
 outer_end					; exit label
-	TST R0, R1
 
-	MOV R3, #0
-	MOV R4, #0 ; sum
-sum_primes
-	CMP R3, #LIMIT
-	BGT end_sum_primes
-	LDRB R5, [R0, R3]
-	CMP R2, R5
-	ADDEQ R4, R4, #1
-	ADD R3, R3, #1
-	B sum_primes
-end_sum_primes
-	MOV R6, #168 	; Calculated in Python.
-	CMP R4, R6 		; Check if both match.
+; Abspeichern.
+	LDR R3, =primes
+	MOV R4, #0
+save_primes
+	CMP R4, #LIMIT		; Check if we are finished.
+	BGT end_save_primes	; Exit once we are done.
+	LDRB R5, [R0, R4]	; Load true of false value.
+	CMP R2, R5			; Check if it is a prime.
+	STREQ R4, [R3,#4]! 	; Store prime from index and move to next value in primes.
+	ADD R4, R4, #1		; Increment.
+	B save_primes		; Loop.
+end_save_primes
+	TST R0, #1 			; Keep for skipping to last debug point.
 
 forever	b	forever		; nowhere to retun if main ends
 	ENDP
