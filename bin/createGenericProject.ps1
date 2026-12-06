@@ -120,9 +120,9 @@ function Set-Permissions {
 function Main {
     param (
         [string]$project_type,
-        [string]$project_name,
-        [ValidateScript({ -not $main_file_path || Test-Path $_ -PathType Leaf })]
-        [string]$main_file_path
+        [string]$project_name #,
+        # [ValidateScript({ -not $main_file_path || Test-Path $_ -PathType Leaf })]
+        # [string]$main_file_path
     )
 
     if (-not $project_type) {
@@ -175,9 +175,9 @@ function Main {
         Write-Host "Verzeichniserstellung fehlgeschlagen. Das Verzeichnis: $project_dir\.vscode.d existiert bereits."
     }
 
-    if ($main_file_path && Test-Path $main_file_path) {
-        Copy-Item -Path $main_file_path -Destination "$project_dir\Src\main.s" -Force
-    }
+    # if ($main_file_path && Test-Path $main_file_path) {
+    #     Copy-Item -Path $main_file_path -Destination "$project_dir\Src\main.s" -Force
+    # }
 
     Copy-Item "$template_dir\.vscode.d\tasks.json"  "$project_dir\.vscode.d"
 
@@ -188,4 +188,4 @@ function Main {
 }
 
 # Skript starten
-Main -project_type $args[0] -project_name $args[1] -main_file_path $args[2]
+Main -project_type $args[0] -project_name $args[1] #-main_file_path $args[2]

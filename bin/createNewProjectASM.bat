@@ -17,15 +17,17 @@ if "%1"=="" (
     set "project_name=%2"
 )
 
-if "%3"=="-main_file_path" (
-    REM Falls eine andere main Datei erstellt werden soll.
-    set "main_file_path=%4"
-)
+@REM  if "%3"=="-main_file_path" (
+@REM      REM Falls eine andere main Datei erstellt werden soll.
+@REM      set "main_file_path=%4"
+@REM  ) else (
+@REM      set "main_file_path=0"
+@REM  )
 
 REM Für ASM-Projekt
 echo Erstelle ASM-Projekt mit dem Namen: %project_name%
 REM Aufruf des PowerShell-Skripts
-pwsh -ExecutionPolicy Bypass -File createGenericProject.ps1 --asm %project_name% %main_file_path%
+pwsh -ExecutionPolicy Bypass -File createGenericProject.ps1 --asm %project_name% @REM %main_file_path%
 
 REM Beende das Skript
 exit /b 0

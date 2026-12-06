@@ -28,7 +28,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/A3ASM"
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebASM"
             },
             "args": [
                 "erase",
@@ -45,7 +45,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/A3ASM"
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebASM"
             },
             "args": [
                 "load",
@@ -61,7 +61,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/A3ASM"
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebASM"
             },
             "args": [
                 "gdbserver",
@@ -91,7 +91,7 @@
             "type": "shell",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/A3ASM",
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebASM",
                 "shell": {
                     "executable": "cmd.exe",
                     "args": [
